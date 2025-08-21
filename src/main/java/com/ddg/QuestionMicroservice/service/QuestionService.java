@@ -3,6 +3,7 @@ package com.ddg.QuestionMicroservice.service;
 
 import com.ddg.QuestionMicroservice.model.Question;
 import com.ddg.QuestionMicroservice.model.QuestionWrapper;
+import com.ddg.QuestionMicroservice.model.Response;
 import com.ddg.QuestionMicroservice.repo.QuestionRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -62,6 +63,21 @@ public class QuestionService {
             return new ResponseEntity<>(questionWrappers, HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(new ArrayList<>(), HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    public ResponseEntity<Integer> calculateScore(List<Response> responses) {
+        try {
+            int score = 0;
+            for (Response response : responses) {
+                Question question = questionRepo.findById(response.getId()).get();
+                if (question.getRightAnswer().equals(response.getUserAnswer())) {
+                    score++;
+                }
+            }
+            return new ResponseEntity<>(score, HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(0, HttpStatus.BAD_REQUEST);
         }
     }
 }

@@ -3,6 +3,7 @@ package com.ddg.QuestionMicroservice.controller;
 
 import com.ddg.QuestionMicroservice.model.Question;
 import com.ddg.QuestionMicroservice.model.QuestionWrapper;
+import com.ddg.QuestionMicroservice.model.Response;
 import com.ddg.QuestionMicroservice.service.QuestionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -40,6 +41,11 @@ public class QuestionController {
     @PostMapping("/get-questions")
     public ResponseEntity<List<QuestionWrapper>> getQuestionsFromIds(@RequestBody List<Integer> questionIds) {
         return questionService.getQuestionsFromIds(questionIds);
+    }
+
+    @PostMapping("/get-score")
+    public ResponseEntity<Integer> calculateScore(@RequestBody List<Response> responses) {
+        return questionService.calculateScore(responses);
     }
 
 }
