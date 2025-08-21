@@ -1,0 +1,13 @@
+package com.ddg.QuestionMicroservice;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class QuestionMicroserviveApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(QuestionMicroserviveApplication.class, args);
+	}
+
+}
