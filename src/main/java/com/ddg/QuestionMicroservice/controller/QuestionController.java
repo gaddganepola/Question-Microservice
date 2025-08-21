@@ -31,4 +31,9 @@ public class QuestionController {
         return questionService.addQuestion(question);
     }
 
+    @GetMapping("/generate")
+    public ResponseEntity<List<Integer>> getRandomQuestionsByCategory(@RequestParam String category, @RequestParam int noOfQuestions) {
+        return questionService.getRandomQuestionsByCategory(category, noOfQuestions);
+    }
+
 }

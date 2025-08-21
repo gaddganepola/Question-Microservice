@@ -11,6 +11,6 @@ import java.util.List;
 public interface QuestionRepo extends JpaRepository<Question, Integer> {
     List<Question> findByCategory(String category);
 
-    @Query("SELECT q FROM Question q WHERE q.category = ?1 ORDER BY RAND() LIMIT ?2")
-    List<Question> findRandomQuestionsByCategory(String category, int noOfQuestions);
+    @Query("SELECT q.id FROM Question q WHERE q.category = ?1 ORDER BY RAND() LIMIT ?2")
+    List<Integer> findRandomQuestionsByCategory(String category, int noOfQuestions);
 }

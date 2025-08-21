@@ -41,4 +41,12 @@ public class QuestionService {
             return new ResponseEntity<>(new Question(), HttpStatus.BAD_REQUEST);
         }
     }
+
+    public ResponseEntity<List<Integer>> getRandomQuestionsByCategory(String category, int noOfQuestions) {
+        try {
+            return new ResponseEntity<>(questionRepo.findRandomQuestionsByCategory(category, noOfQuestions), HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(new ArrayList<>(), HttpStatus.BAD_REQUEST);
+        }
+    }
 }
