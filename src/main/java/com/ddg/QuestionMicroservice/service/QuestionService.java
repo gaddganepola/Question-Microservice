@@ -2,6 +2,7 @@ package com.ddg.QuestionMicroservice.service;
 
 
 import com.ddg.QuestionMicroservice.model.Question;
+import com.ddg.QuestionMicroservice.model.QuestionWrapper;
 import com.ddg.QuestionMicroservice.repo.QuestionRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -45,6 +46,20 @@ public class QuestionService {
     public ResponseEntity<List<Integer>> getRandomQuestionsByCategory(String category, int noOfQuestions) {
         try {
             return new ResponseEntity<>(questionRepo.findRandomQuestionsByCategory(category, noOfQuestions), HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(new ArrayList<>(), HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    public ResponseEntity<List<QuestionWrapper>> getQuestionsFromIds(List<Integer> questionIds) {
+        try {
+            List<QuestionWrapper> questionWrappers = new ArrayList<>();
+
+            for (Integer questionId : questionIds) {
+                Question question = questionRepo.findById(questionId).get();
+                questionWrappers.add(new QuestionWrapper(question.getId(), question.getQuestionTitle(), question.getOption1(), question.getOption2(), question.getOption3(), question.getOption4()));
+            }
+            return new ResponseEntity<>(questionWrappers, HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(new ArrayList<>(), HttpStatus.BAD_REQUEST);
         }

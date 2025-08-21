@@ -2,6 +2,7 @@ package com.ddg.QuestionMicroservice.controller;
 
 
 import com.ddg.QuestionMicroservice.model.Question;
+import com.ddg.QuestionMicroservice.model.QuestionWrapper;
 import com.ddg.QuestionMicroservice.service.QuestionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -34,6 +35,11 @@ public class QuestionController {
     @GetMapping("/generate")
     public ResponseEntity<List<Integer>> getRandomQuestionsByCategory(@RequestParam String category, @RequestParam int noOfQuestions) {
         return questionService.getRandomQuestionsByCategory(category, noOfQuestions);
+    }
+
+    @PostMapping("/get-questions")
+    public ResponseEntity<List<QuestionWrapper>> getQuestionsFromIds(@RequestBody List<Integer> questionIds) {
+        return questionService.getQuestionsFromIds(questionIds);
     }
 
 }
